@@ -15,7 +15,6 @@ class FridgeItemIn(BaseModel):
     expiry_date: date
     quantity: int
 
-
 @app.get("/health")
 def health():
     return {"status": "ok"}
