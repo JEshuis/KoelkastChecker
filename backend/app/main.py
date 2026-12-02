@@ -19,16 +19,17 @@ class FridgeItemIn(BaseModel):
 def health():
     return {"status": "ok"}
 
-# get request hiernaar aanpassen zodat de DB connectie gemaakt wordt?
+@app.get("/fridge")
+def list_items():
+    with psycopg.connect(DATABASE_URL) as conn:
+        rows = conn.execute(
+            "SELECT id, name, quantity, expiry_date FROM fridge ORDER BY expiry_date"
+        ).fetchall()
 
-# @app.get("/fridge")
-# def list_items():
-#     with psycopg.connect(DATABASE_URL) as conn:
-#         rows = conn.execute(
-#             "SELECT id, name, expiry_date FROM fridge ORDER BY expiry_date"
-#         ).fetchall()
-#
-#     return [{"id": r[0], "name": r[1], "expiry_date": r[2]} for r in rows]
+    return [
+        {"id": r[0], "name": r[1], "quantity": r[2], "expiry_date": r[3]}
+        for r in rows
+    ]
 
 @app.post("/fridge")
 def add_item(item: FridgeItemIn):
