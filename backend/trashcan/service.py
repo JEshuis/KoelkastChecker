@@ -1,5 +1,5 @@
-from app.trashcan import models
-from app.trashcan.schemas import TrashcanBase, TrashcanItem
+from trashcan import models
+from trashcan.schemas import TrashcanItem
 
 def get_all_items():
     return models.trashcan
