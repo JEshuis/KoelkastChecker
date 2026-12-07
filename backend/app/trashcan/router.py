@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from trashcan import service
+from app.trashcan import service
 
 router = APIRouter(prefix="/trashcan")
 
