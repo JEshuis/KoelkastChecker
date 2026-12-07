@@ -1,15 +1,16 @@
 from datetime import date
+from sqlmodel import Field, SQLModel
 
-from pydantic import BaseModel
 
-class TrashcanBase(BaseModel):
+class TrashcanItem(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    fridge_id: int = Field(foreign_key="fridgebase.fridgeID")
     product_name: str
     category: str
-    thrown_at: date
-    reason: str
-    fridge_id: int
     quantity: int
     expire_date: date
+    reason: str
+    thrown_at: date
 
 class TrashcanItem(TrashcanBase):
     id: int
