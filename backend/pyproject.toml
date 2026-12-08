@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Koelkast checker API"
+description = "Koelkast-Checker backend (FastAPI)"
 readme = "README.md"
 authors = [
     { name = "JEshuis", email = "eshuisjob@gmail.com" }
