@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import select
 
-from models import FridgeBase, Fridge, FridgeRead, FridgeUpdate
+from app.fridge.models import FridgeBase, Fridge, FridgeRead, FridgeUpdate
 from db.database import SessionDep
 
 fridge_router = APIRouter(prefix="/fridges", tags=["Fridges"])
