@@ -1,17 +1,15 @@
-from app.trashcan import models
-from app.trashcan.schemas import TrashcanItem
+from sqlmodel import Session, select
+from app.trashcan.schemas import TrashcanBase
 
-def get_all_items():
-    return models.trashcan
+def get_all_items(session: Session):
+    return session.exec(select(TrashcanBase)).all()
 
-def get_item_by_id(item_id):
-    for item in models.trashcan:
-        if item.id == item_id:
-            return item
-    return None
-
-def add_item(data):
-    item = TrashcanItem(id=models.next_id, **data.model_dump())
-    models.trashcan.append(item)
-    models.next_id += 1
+def get_item_by_id(session: Session, item_id: int):
+    item = session.get(TrashcanBase, item_id)
     return item
+
+def add_item_to_trash(session: Session, data: TrashcanBase):
+    session.add(data)
+    session.commit()
+    session.refresh(data)
+    return data
