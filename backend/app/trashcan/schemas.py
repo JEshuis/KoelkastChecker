@@ -11,6 +11,3 @@ class TrashcanBase(SQLModel, table=True):
     expire_date: date
     reason: str
     thrown_at: date
-
-class TrashcanItem(TrashcanBase):
-    id: int
