@@ -1,6 +1,6 @@
 from sqlmodel import SQLModel, Session, select
 from datetime import date, timedelta
-from app.fridge.schemas import FridgeBase
+from app.fridge.models import FridgeBase
 from db.database import engine, create_db_and_tables
 from app.products.schemas import ProductBase
 from app.trashcan.schemas import TrashcanBase
