@@ -2,7 +2,7 @@ from datetime import date
 from sqlmodel import Field, SQLModel
 
 
-class TrashcanItem(SQLModel, table=True):
+class TrashcanBase(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     fridge_id: int = Field(foreign_key="fridgebase.fridgeID")
     product_name: str

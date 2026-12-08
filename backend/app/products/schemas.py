@@ -2,7 +2,7 @@ from datetime import date
 from sqlmodel import Field, SQLModel
 
 
-class Product(SQLModel, table=True):
+class ProductBase(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     fridge_id: int = Field(foreign_key="fridgebase.fridgeID")
     name: str
