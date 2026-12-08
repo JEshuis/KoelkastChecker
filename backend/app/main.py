@@ -5,7 +5,6 @@ from sqlalchemy.exc import IntegrityError
 
 from db.database import create_db_and_tables
 from app.fridge.routers import fridge_router
-from app.products.routers import router as product_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
