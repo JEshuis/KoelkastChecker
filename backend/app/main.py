@@ -14,6 +14,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Koelkast Checker", version="1.0.0", lifespan=lifespan)
 
 app.include_router(fridge_router, prefix="/api")
+app.include_router(product_router, prefix="/api")
 
 @app.exception_handler(IntegrityError)
 async def integrity_error_handler(request: Request, exc: IntegrityError):
