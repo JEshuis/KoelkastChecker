@@ -1,5 +1,5 @@
-from datetime import date, timedelta
-from sqlmodel import Field, SQLModel, Session, select, create_engine
+from datetime import date
+from sqlmodel import Field, SQLModel
 
 class FridgeBase(SQLModel, table=True):
     fridgeID: int | None = Field(default=None, primary_key=True)
@@ -7,31 +7,6 @@ class FridgeBase(SQLModel, table=True):
     location: str
     expiry_warning_day: date
 
-engine = create_engine("postgresql+psycopg://appuser:secret@localhost:5433/appdb",
-    echo=True,)
-
-SQLModel.metadata.create_all(engine)
-
-
-def seed_fridges() -> None:
-    today = date.today()
-
-    fridges = [
-        FridgeBase(
-            name="Hoofdkoelkast",
-            location="Keuken",
-            expiry_warning_day=today + timedelta(days=3),
-        )
-    ]
-
-    with Session(engine) as session:
-        if session.exec(select(FridgeBase)).first() is not None:
-            return
-        session.add_all(fridges)
-        session.commit()
-
-SQLModel.metadata.create_all(engine)
-seed_fridges()
 
 #
 # @app.get("/fridge")
