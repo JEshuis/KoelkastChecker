@@ -47,3 +47,27 @@ def test_create_fridge(client):
     assert fridge["id"] is not None
     assert fridge["name"] == "Hoofdkoelkast"
     assert fridge["location"] == "Keuken"
+
+
+def test_update_fridge(client):
+    created = client.post(
+        "/api/fridges",
+        json={
+            "name": "Hoofdkoelkast",
+            "location": "Keuken",
+            "expiry_warning_day": str(date.today() + timedelta(days=3)),
+        },
+    )
+    fridge_id = created.json()["id"]
+
+    response = client.patch(
+        f"/api/fridges/{fridge_id}",
+        json={"name": "Bijkeuken",
+              "location": "Garage"},
+    )
+
+    assert response.status_code == 200
+    fridge = response.json()
+    assert fridge["id"] is fridge_id
+    assert fridge["name"] == "Bijkeuken"
+    assert fridge["location"] == "Garage"
