@@ -6,7 +6,7 @@ from db.database import SessionDep
 router = APIRouter(prefix="/trashcan")
 
 @router.get("/")
-def get_trashcan(session: SessionDep):
+def get_trashcan(session: SessionDep, fridge_id: int | None = None):
     return services.get_all_items(session)
 
 @router.get("/{item_id}")
@@ -19,4 +19,5 @@ def get_trashcan_item(session: SessionDep, item_id: int):
 @router.post("/")
 def throw_in_trashcan(session: SessionDep, payload: TrashcanBase):
     return services.add_item_to_trash(session, payload)
+
 
