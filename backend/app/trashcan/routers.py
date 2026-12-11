@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
-
 from app.trashcan import services
+from app.trashcan.schemas import TrashcanBase
 from db.database import SessionDep
 
 router = APIRouter(prefix="/trashcan")
@@ -17,9 +17,6 @@ def get_trashcan_item(session: SessionDep, item_id: int):
     return item
 
 @router.post("/")
-def throw_in_trashcan(session: SessionDep):
+def throw_in_trashcan(session: SessionDep, payload: TrashcanBase):
+    return services.add_item_to_trash(session, payload)
 
-
-#for main:
-#from trashcan.router import router as trashcan_router
-#app.include_router(trashcan_router)
